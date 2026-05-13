@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLITICA — Exam Prep | Weeks 6–10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+:root {
+  --bg: #0b0e17;
+  --surface: #111520;
+  --surface2: #171d2e;
+  --border: rgba(255,255,255,0.07);
+  --accent: #e8c547;
+  --accent2: #4f9cf9;
+  --accent3: #a78bfa;
+  --text: #e8eaf0;
+  --text-muted: #8892a4;
+  --text-dim: #4a5568;
+  --success: #34d399;
+  --danger: #f87171;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --nav-h: 64px;
+  --w6: #e8c547;
+  --w7: #4f9cf9;
+  --w8: #a78bfa;
+  --w9: #f87171;
+  --w10: #34d399;
+}
+[data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface2: #eef0f5;
+  --border: rgba(0,0,0,0.08);
+  --text: #1a202c;
+  --text-muted: #4a5568;
+  --text-dim: #a0aec0;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* ─── RESET & BASE ───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.7;
+  transition:background var(--transition),color var(--transition);
+}
+::selection{background:var(--accent);color:#000}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+
+/* ─── NOISE TEXTURE OVERLAY ──────────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+/* ─── NAV ────────────────────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  height:var(--nav-h);
+  background:rgba(11,14,23,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 clamp(16px,4vw,48px);
+  gap:24px;
+}
+[data-theme="light"] nav{background:rgba(244,245,247,0.9)}
+.nav-brand{
+  font-family:var(--font-display);
+  font-weight:800;font-size:1.2rem;
+  letter-spacing:-0.02em;
+  color:var(--accent);
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-brand span{color:var(--text)}
+.nav-links{
+  display:flex;gap:4px;flex:1;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.04em;
+  padding:6px 12px;border-radius:6px;white-space:nowrap;
+  color:var(--text-muted);
+  transition:color var(--transition),background var(--transition);
+  cursor:pointer;
+}
+.nav-link:hover,.nav-link.active{color:var(--text);background:var(--surface2)}
+.nav-link[data-week="6"]{border-left:2px solid var(--w6)}
+.nav-link[data-week="7"]{border-left:2px solid var(--w7)}
+.nav-link[data-week="8"]{border-left:2px solid var(--w8)}
+.nav-link[data-week="9"]{border-left:2px solid var(--w9)}
+.nav-link[data-week="10"]{border-left:2px solid var(--w10)}
+.nav-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-icon{
+  width:36px;height:36px;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text-muted);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all var(--transition);
+}
+.btn-icon:hover{color:var(--accent);border-color:var(--accent);background:var(--surface2)}
+#study-mode-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+
+/* ─── SEARCH BAR ─────────────────────────────────────────────── */
+.search-wrap{
+  padding:clamp(16px,3vw,32px) clamp(16px,4vw,48px) 0;
+  position:relative;z-index:1;
+}
+.search-inner{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:0 16px;
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.search-inner:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(232,197,71,0.12);
+}
+.search-inner svg{color:var(--text-muted);flex-shrink:0}
+#search-input{
+  flex:1;background:transparent;border:none;outline:none;
+  font-family:var(--font-body);font-size:0.95rem;
+  color:var(--text);padding:14px 0;
+}
+#search-input::placeholder{color:var(--text-dim)}
+#search-clear{
+  background:none;border:none;cursor:pointer;
+  color:var(--text-muted);font-size:1.1rem;padding:4px;
+  opacity:0;transition:opacity var(--transition);
+}
+#search-clear.visible{opacity:1}
+
+/* ─── HERO STRIP ─────────────────────────────────────────────── */
+.hero{
+  padding:clamp(32px,5vw,64px) clamp(16px,4vw,48px) clamp(16px,3vw,32px);
+  display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap;
+  position:relative;z-index:1;
+}
+.hero-text h1{
+  font-family:var(--font-display);
+  font-weight:800;font-size:clamp(2rem,5vw,3.4rem);
+  line-height:1.05;letter-spacing:-0.03em;
+}
+.hero-text h1 em{
+  font-style:normal;color:var(--accent);
+  text-decoration:underline;text-decoration-style:wavy;
+  text-underline-offset:6px;
+}
+.hero-text p{color:var(--text-muted);max-width:560px;margin-top:12px;font-size:1.05rem}
+.hero-stats{
+  display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;
+}
+.stat{
+  text-align:center;padding:16px 20px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);min-width:90px;
+}
+.stat-n{font-family:var(--font-display);font-weight:800;font-size:1.8rem;color:var(--accent)}
+.stat-l{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-top:2px}
+
+/* ─── MODE TABS ──────────────────────────────────────────────── */
+.mode-tabs{
+  display:flex;gap:8px;
+  padding:0 clamp(16px,4vw,48px);
+  position:relative;z-index:1;flex-wrap:wrap;
+}
+.tab-btn{
+  padding:9px 20px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text-muted);font-family:var(--font-body);
+  font-size:0.85rem;font-weight:500;cursor:pointer;
+  transition:all var(--transition);display:flex;align-items:center;gap:8px;
+}
+.tab-btn:hover{color:var(--text);border-color:rgba(255,255,255,0.2)}
+.tab-btn.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600}
+
+/* ─── PROGRESS BAR ───────────────────────────────────────────── */
+.progress-strip{
+  padding:16px clamp(16px,4vw,48px);
+  position:relative;z-index:1;
+}
+.progress-label{
+  font-size:0.78rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.progress-bar{
+  height:4px;background:var(--surface2);border-radius:99px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:99px;transition:width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.week-progress-dots{display:flex;gap:8px;margin-top:8px}
+.week-dot{
+  flex:1;height:3px;border-radius:99px;background:var(--surface2);
+  transition:background 0.4s;
+}
+.week-dot.done{background:var(--accent)}
+
+/* ─── MAIN CONTENT ───────────────────────────────────────────── */
+main{
+  padding:0 clamp(16px,4vw,48px) 80px;
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:32px;margin-top:24px;
+}
+
+/* ─── WEEK SECTION ───────────────────────────────────────────── */
+.week-section{
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:border-color var(--transition);
+}
+.week-section:hover{border-color:rgba(255,255,255,0.12)}
+.week-header{
+  padding:24px 28px;cursor:pointer;
+  display:flex;align-items:center;gap:16px;
+  user-select:none;
+  transition:background var(--transition);
+}
+.week-header:hover{background:var(--surface2)}
+.week-badge{
+  font-family:var(--font-display);font-weight:800;
+  font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
+  padding:5px 12px;border-radius:99px;flex-shrink:0;
+}
+.week-badge.w6{background:rgba(232,197,71,0.15);color:var(--w6)}
+.week-badge.w7{background:rgba(79,156,249,0.15);color:var(--w7)}
+.week-badge.w8{background:rgba(167,139,250,0.15);color:var(--w8)}
+.week-badge.w9{background:rgba(248,113,113,0.15);color:var(--w9)}
+.week-badge.w10{background:rgba(52,211,153,0.15);color:var(--w10)}
+.week-title{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(1rem,2.5vw,1.25rem);flex:1;
+}
+.week-meta{font-size:0.78rem;color:var(--text-muted);margin-top:2px}
+.week-chevron{
+  color:var(--text-muted);font-size:1.1rem;
+  transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);flex-shrink:0;
+}
+.week-section.open .week-chevron{transform:rotate(180deg)}
+.week-progress-indicator{
+  width:6px;height:6px;border-radius:99px;
+  background:var(--surface2);flex-shrink:0;
+  transition:background 0.4s;
+}
+.week-progress-indicator.done{background:var(--success)}
+
+.week-body{
+  display:none;border-top:1px solid var(--border);
+}
+.week-section.open .week-body{display:block}
+
+/* ─── TOPICS ─────────────────────────────────────────────────── */
+.topics-grid{
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+.topic{
+  border-bottom:1px solid var(--border);
+}
+.topic:last-child{border-bottom:none}
+.topic-header{
+  padding:16px 28px;cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  transition:background var(--transition);
+}
+.topic-header:hover{background:var(--surface2)}
+.topic-num{
+  font-family:var(--font-mono);font-size:0.72rem;
+  color:var(--text-dim);min-width:28px;flex-shrink:0;
+}
+.topic-title{font-weight:500;font-size:0.95rem;flex:1}
+.topic-chevron{color:var(--text-dim);font-size:0.85rem;transition:transform 0.3s}
+.topic.open .topic-chevron{transform:rotate(90deg)}
+.topic-body{
+  display:none;padding:0 28px 20px 68px;
+}
+.topic.open .topic-body{display:block}
+.topic-body p{color:var(--text-muted);font-size:0.9rem;margin-bottom:10px}
+.topic-body ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.topic-body ul li{
+  font-size:0.88rem;color:var(--text-muted);
+  padding-left:16px;position:relative;
+}
+.topic-body ul li::before{
+  content:'→';position:absolute;left:0;
+  color:var(--accent);font-size:0.8rem;
+}
+.keyterm{
+  background:rgba(232,197,71,0.12);
+  color:var(--accent);
+  border-radius:4px;padding:1px 5px;
+  font-weight:500;font-size:0.88em;
+}
+
+/* ─── KEY CONCEPTS BOX ───────────────────────────────────────── */
+.concepts-box{
+  margin:20px 28px;padding:20px;
+  background:var(--surface2);border-radius:var(--radius);
+  border-left:3px solid var(--accent);
+}
+.concepts-box h4{
+  font-family:var(--font-display);font-weight:700;
+  font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--accent);margin-bottom:12px;
+}
+.concepts-tags{display:flex;flex-wrap:wrap;gap:8px}
+.concept-tag{
+  padding:5px 12px;border-radius:99px;
+  font-size:0.78rem;font-weight:500;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text-muted);cursor:default;
+  transition:all var(--transition);
+}
+.concept-tag:hover{color:var(--text);border-color:rgba(255,255,255,0.2)}
+
+/* ─── EXAM QUESTIONS ─────────────────────────────────────────── */
+.exam-questions{margin:20px 28px 28px}
+.exam-questions h4{
+  font-family:var(--font-display);font-weight:700;
+  font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--accent2);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.exam-questions h4::before{content:'?';background:var(--accent2);color:#000;width:18px;height:18px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;flex-shrink:0}
+.q-list{display:flex;flex-direction:column;gap:8px}
+.q-item{
+  padding:12px 16px;
+  background:var(--surface2);border-radius:var(--radius-sm);
+  font-size:0.88rem;color:var(--text-muted);
+  border-left:2px solid var(--accent2);
+  transition:color var(--transition),background var(--transition);
+  cursor:default;
+}
+.q-item:hover{color:var(--text);background:rgba(79,156,249,0.05)}
+
+/* ─── FLASHCARD MODE ─────────────────────────────────────────── */
+#flashcard-mode{display:none}
+#flashcard-mode.active{display:block}
+.fc-header{
+  text-align:center;padding:32px 20px 20px;
+}
+.fc-header h2{
+  font-family:var(--font-display);font-weight:800;
+  font-size:1.8rem;letter-spacing:-0.02em;
+}
+.fc-header p{color:var(--text-muted);margin-top:8px}
+.fc-controls{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:0 20px 24px;flex-wrap:wrap;
+}
+.fc-filter{
+  padding:8px 16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);font-family:var(--font-body);font-size:0.85rem;
+  cursor:pointer;outline:none;
+}
+.fc-filter option{background:var(--surface);color:var(--text)}
+.fc-counter{
+  font-family:var(--font-mono);font-size:0.85rem;
+  color:var(--text-muted);
+}
+.fc-arena{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 20px;min-height:320px;
+}
+.flashcard{
+  width:min(600px,100%);height:280px;perspective:1000px;cursor:pointer;
+}
+.fc-inner{
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{
+  position:absolute;inset:0;
+  border-radius:var(--radius);padding:32px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;backface-visibility:hidden;
+  border:1px solid var(--border);
+}
+.fc-front{
+  background:var(--surface);
+  border-top:3px solid var(--accent);
+}
+.fc-back{
+  background:var(--surface2);
+  border-top:3px solid var(--accent2);
+  transform:rotateY(180deg);
+}
+.fc-label{
+  font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--text-dim);margin-bottom:16px;
+}
+.fc-text{
+  font-family:var(--font-display);font-size:clamp(1rem,3vw,1.3rem);
+  font-weight:600;line-height:1.4;
+}
+.fc-hint{font-size:0.78rem;color:var(--text-muted);margin-top:16px}
+.fc-back .fc-text{
+  font-family:var(--font-body);font-weight:400;
+  font-size:0.92rem;color:var(--text-muted);
+}
+.fc-nav{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:24px 20px;
+}
+.btn-fc{
+  padding:10px 24px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text);font-family:var(--font-body);font-size:0.9rem;
+  cursor:pointer;transition:all var(--transition);font-weight:500;
+}
+.btn-fc:hover{background:var(--surface2);border-color:rgba(255,255,255,0.2)}
+.btn-fc.primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600}
+.btn-fc.primary:hover{filter:brightness(1.1)}
+.fc-known-bar{
+  display:flex;gap:8px;justify-content:center;padding:0 20px 32px;
+}
+.btn-known{
+  flex:1;max-width:160px;padding:10px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);font-family:var(--font-body);
+  font-size:0.85rem;font-weight:600;cursor:pointer;transition:all var(--transition);
+}
+.btn-known.yes{background:rgba(52,211,153,0.1);color:var(--success);border-color:rgba(52,211,153,0.3)}
+.btn-known.yes:hover{background:rgba(52,211,153,0.2)}
+.btn-known.no{background:rgba(248,113,113,0.1);color:var(--danger);border-color:rgba(248,113,113,0.3)}
+.btn-known.no:hover{background:rgba(248,113,113,0.2)}
+
+/* ─── QUIZ MODE ──────────────────────────────────────────────── */
+#quiz-mode{display:none}
+#quiz-mode.active{display:block}
+.quiz-header{
+  text-align:center;padding:32px 20px 24px;
+}
+.quiz-header h2{
+  font-family:var(--font-display);font-weight:800;font-size:1.8rem;letter-spacing:-0.02em;
+}
+.quiz-header p{color:var(--text-muted);margin-top:8px}
+.quiz-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,4vw,48px) 16px;
+  font-size:0.82rem;color:var(--text-muted);flex-wrap:wrap;gap:12px;
+}
+.quiz-filter{
+  padding:6px 14px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);font-family:var(--font-body);font-size:0.82rem;cursor:pointer;
+}
+.quiz-progress-wrap{display:flex;align-items:center;gap:12px;flex:1;max-width:300px}
+.quiz-progress-bar-wrap{flex:1;height:4px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.quiz-progress-bar-fill{height:100%;background:var(--accent);border-radius:99px;transition:width 0.4s}
+.quiz-arena{
+  padding:0 clamp(16px,4vw,48px) 32px;
+  display:flex;flex-direction:column;gap:24px;
+}
+.question-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+}
+.q-week-badge{
+  font-size:0.72rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.08em;margin-bottom:12px;
+}
+.q-text{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(0.95rem,2vw,1.1rem);line-height:1.5;margin-bottom:20px;
+}
+.options-grid{display:flex;flex-direction:column;gap:10px}
+.opt{
+  padding:13px 16px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface2);
+  cursor:pointer;font-size:0.9rem;color:var(--text-muted);
+  transition:all var(--transition);display:flex;align-items:center;gap:12px;
+  text-align:left;
+}
+.opt:hover:not(.disabled){
+  background:rgba(232,197,71,0.06);
+  border-color:rgba(232,197,71,0.3);
+  color:var(--text);
+}
+.opt-letter{
+  width:26px;height:26px;border-radius:6px;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:0.72rem;font-weight:500;
+  flex-shrink:0;transition:all var(--transition);
+}
+.opt.correct{background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.4);color:var(--success)}
+.opt.correct .opt-letter{background:var(--success);color:#000;border-color:var(--success)}
+.opt.wrong{background:rgba(248,113,113,0.1);border-color:rgba(248,113,113,0.4);color:var(--danger)}
+.opt.wrong .opt-letter{background:var(--danger);color:#000;border-color:var(--danger)}
+.opt.disabled{cursor:default}
+.feedback{
+  margin-top:16px;padding:12px 16px;border-radius:var(--radius-sm);
+  font-size:0.88rem;display:none;
+}
+.feedback.correct{background:rgba(52,211,153,0.1);color:var(--success)}
+.feedback.wrong{background:rgba(248,113,113,0.1);color:var(--danger)}
+.feedback.show{display:block}
+.quiz-score-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;text-align:center;display:none;
+}
+.quiz-score-box.show{display:block}
+.score-big{
+  font-family:var(--font-display);font-weight:800;
+  font-size:3rem;color:var(--accent);
+}
+.score-label{color:var(--text-muted);margin-top:4px;font-size:0.9rem}
+.quiz-nav{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn-quiz{
+  padding:11px 28px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text);font-family:var(--font-body);font-size:0.9rem;
+  cursor:pointer;transition:all var(--transition);font-weight:500;
+}
+.btn-quiz:hover{background:var(--surface2)}
+.btn-quiz.primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600}
+
+/* ─── STUDY MODE ─────────────────────────────────────────────── */
+body.study-mode .hero,
+body.study-mode .mode-tabs,
+body.study-mode .search-wrap{display:none}
+body.study-mode nav .nav-brand{display:block}
+body.study-mode .concept-tag:not(:hover){opacity:0.6}
+
+/* ─── SEARCH HIGHLIGHT ───────────────────────────────────────── */
+.search-highlight{
+  background:rgba(232,197,71,0.3);
+  border-radius:3px;padding:0 2px;
+}
+.search-no-results{
+  text-align:center;padding:60px 20px;color:var(--text-muted);
+  font-size:0.95rem;display:none;
+}
+.search-no-results.show{display:block}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.week-section{animation:fadeInUp 0.5s both}
+.week-section:nth-child(1){animation-delay:0.05s}
+.week-section:nth-child(2){animation-delay:0.1s}
+.week-section:nth-child(3){animation-delay:0.15s}
+.week-section:nth-child(4){animation-delay:0.2s}
+.week-section:nth-child(5){animation-delay:0.25s}
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+footer{
+  text-align:center;padding:32px;
+  font-size:0.78rem;color:var(--text-dim);
+  border-top:1px solid var(--border);
+  position:relative;z-index:1;
+}
+footer span{color:var(--accent)}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:768px){
+  .nav-links{max-width:calc(100vw - 180px)}
+  .hero-stats{margin-left:0;width:100%;justify-content:flex-start}
+  .topic-body{padding-left:28px}
+  .week-header{padding:16px 20px}
+  .concepts-box,.exam-questions,.week-body{padding-left:0;margin-left:16px;margin-right:16px}
+  .topic-header{padding:14px 20px}
+}
+@media(max-width:480px){
+  .nav-links{display:none}
+  .hero-text h1{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────── -->
+<nav id="main-nav">
+  <div class="nav-brand">POLIT<span>ICA</span></div>
+  <div class="nav-links">
+    <a class="nav-link" data-week="6" href="#week6">W6 · Ideologies</a>
+    <a class="nav-link" data-week="7" href="#week7">W7 · State & Civil Society</a>
+    <a class="nav-link" data-week="8" href="#week8">W8 · Representation</a>
+    <a class="nav-link" data-week="9" href="#week9">W9 · Security</a>
+    <a class="nav-link" data-week="10" href="#week10">W10 · World Politics</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-icon" id="study-mode-btn" title="Study Mode">⚡</button>
+    <button class="btn-icon" id="theme-toggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ── SEARCH ────────────────────────────────────────────────────── -->
+<div class="search-wrap" id="search-wrap">
+  <div class="search-inner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search-input" placeholder="Search topics, concepts, terms…" autocomplete="off">
+    <button id="search-clear">✕</button>
+  </div>
+</div>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<div class="hero" id="hero-section">
+  <div class="hero-text">
+    <h1>Ace your<br><em>Political Science</em><br>Exam</h1>
+    <p>Weeks 6–10 · Interactive study guide with flashcards, quizzes, and smart revision tools.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Weeks</div></div>
+    <div class="stat"><div class="stat-n">25</div><div class="stat-l">Topics</div></div>
+    <div class="stat"><div class="stat-n" id="total-cards-stat">40</div><div class="stat-l">Flashcards</div></div>
+    <div class="stat"><div class="stat-n" id="quiz-stat">30</div><div class="stat-l">Quiz Qs</div></div>
+  </div>
+</div>
+
+<!-- ── MODE TABS ─────────────────────────────────────────────────── -->
+<div class="mode-tabs" id="mode-tabs">
+  <button class="tab-btn active" data-mode="study">📖 Study Notes</button>
+  <button class="tab-btn" data-mode="flashcards">🃏 Flashcards</button>
+  <button class="tab-btn" data-mode="quiz">✏️ Quiz</button>
+</div>
+
+<!-- ── PROGRESS ──────────────────────────────────────────────────── -->
+<div class="progress-strip" id="progress-strip">
+  <div class="progress-label">
+    <span>Study Progress</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="week-progress-dots">
+    <div class="week-dot" id="dot-w6" title="Week 6"></div>
+    <div class="week-dot" id="dot-w7" title="Week 7"></div>
+    <div class="week-dot" id="dot-w8" title="Week 8"></div>
+    <div class="week-dot" id="dot-w9" title="Week 9"></div>
+    <div class="week-dot" id="dot-w10" title="Week 10"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- ── STUDY MODE ────────────────────────────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<main id="study-mode-content">
+
+<!-- ── WEEK 6 ─────────────────────────────────────────────────────── -->
+<section class="week-section" id="week6" data-week="6">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-badge w6">Week 6</span>
+    <div>
+      <div class="week-title">Political Ideologies, Culture & Consciousness</div>
+      <div class="week-meta">5 topics · 7 exam questions</div>
+    </div>
+    <span class="week-progress-indicator" id="pi-6"></span>
+    <span class="week-chevron">▾</span>
+  </div>
+  <div class="week-body">
+    <div class="topics-grid">
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">6.1</span>
+          <span class="topic-title">Chauvinism in Kazakhstan: Challenges & Recommendations</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Chauvinism</span> refers to aggressive, exaggerated nationalism or belief in the superiority of one's own group. In Kazakhstan, ethnic Kazakh chauvinism has grown as a post-independence identity phenomenon.</p>
+          <ul>
+            <li>Post-Soviet Kazakhstan saw <span class="keyterm">Kazakhization</span> policies prioritizing the Kazakh language and ethnic Kazakhs in public life</li>
+            <li>Tension between titular nation (Kazakhs ~70%) and Russian-speaking communities, ethnic Russians, and other minorities</li>
+            <li>Online nationalism amplified by social media, often directed at non-Kazakh speakers</li>
+            <li>Challenges: social cohesion, economic inequality framed ethnically, political manipulation of identity</li>
+            <li>Recommendations: multicultural education, civic nationalism over ethnic nationalism, inclusive language policy</li>
+            <li><span class="keyterm">Civic nationalism</span> vs. <span class="keyterm">ethnic nationalism</span> — a key conceptual distinction</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">6.2</span>
+          <span class="topic-title">Xenophobia in Modern Kazakhstan</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Xenophobia</span> is fear or hostility toward foreigners or "outsiders." In Kazakhstan, it intersects with ethnic identity, labor migration, and historical memory.</p>
+          <ul>
+            <li>Directed at Chinese migrants (fear of demographic/economic dominance), Central Asian labor migrants, and Russian settlers</li>
+            <li>Economic anxiety: fear of job displacement fuels anti-migrant sentiment</li>
+            <li>Dungan community clashes (2020 Masanchi conflict) as a concrete manifestation</li>
+            <li>Government responses: inter-ethnic harmony councils, Assembly of People of Kazakhstan (APK)</li>
+            <li>Media framing shapes public perception — importance of responsible journalism</li>
+            <li>Global context: Kazakhstan mirrors global trends of rising populist nationalism post-2008</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">6.3</span>
+          <span class="topic-title">Political Culture in Independent Kazakhstan Across Generations</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Political culture</span> (Almond & Verba) = the pattern of individual attitudes and orientations toward politics in a nation. Three types: parochial, subject, participant.</p>
+          <ul>
+            <li>Soviet generation: subject political culture — passive, obedient, state-centric orientation</li>
+            <li>Transition generation (born ~1970–85): mixed — pragmatic adaptation to new realities</li>
+            <li>Independence generation (born 1991+): more participant tendencies, social media political engagement, higher expectations of accountability</li>
+            <li>January 2022 (<span class="keyterm">Qantar</span>) protests marked a shift — youth demanded accountability and systemic reform</li>
+            <li>Patrimonialism, clan networks, and informal practices persist across all generations</li>
+            <li>Trust in institutions remains low; trust in personalized leadership remains high</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">6.4</span>
+          <span class="topic-title">Political Ideologies in Kazakhstani Society</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>Ideological landscape in Kazakhstan differs from Western multi-party models. <span class="keyterm">Ideology</span> = a coherent set of ideas about how society should be organized politically, economically, socially.</p>
+          <ul>
+            <li>Dominant ideology: <span class="keyterm">statism</span> + soft authoritarianism — developmental state model</li>
+            <li>Official nationalism (Kazakhstan 2050 Strategy, "Ruhani Zhangyru")</li>
+            <li>Limited space for liberalism, social democracy, or genuine conservatism as opposition forces</li>
+            <li>Islam as a cultural/identity force, not a dominant political ideology (unlike some neighbors)</li>
+            <li>Technocratic modernization ideology promoted by the elite</li>
+            <li>Youth sub-ideologies: civil rights discourse, environmentalism, feminism gaining online space</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">6.5</span>
+          <span class="topic-title">Gender Representation in Politics in Kazakhstan</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Gender quota</span> mechanisms are used to increase women's political participation. Kazakhstan has formal quotas but implementation remains uneven.</p>
+          <ul>
+            <li>Constitutional 30% gender quota introduced, but women remain underrepresented at decision-making levels</li>
+            <li>Structural barriers: patriarchal norms, double burden, candidate selection by male-dominated party hierarchies</li>
+            <li>Global comparison: Nordic countries 40%+; Kazakhstan ~20% in parliament</li>
+            <li>Mazhilis (lower chamber) vs. Senate — different representation rates</li>
+            <li>Women's movements and feminist NGOs pushing for substantive (not just descriptive) representation</li>
+            <li><span class="keyterm">Descriptive representation</span> (presence) vs. <span class="keyterm">substantive representation</span> (acting for women's interests)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="concepts-box">
+      <h4>⚡ Key Concepts — Week 6</h4>
+      <div class="concepts-tags">
+        <span class="concept-tag">Chauvinism</span>
+        <span class="concept-tag">Civic vs Ethnic Nationalism</span>
+        <span class="concept-tag">Xenophobia</span>
+        <span class="concept-tag">Political Culture</span>
+        <span class="concept-tag">Parochial / Subject / Participant</span>
+        <span class="concept-tag">Qantar 2022</span>
+        <span class="concept-tag">Kazakhization</span>
+        <span class="concept-tag">Gender Quota</span>
+        <span class="concept-tag">Descriptive Representation</span>
+        <span class="concept-tag">Substantive Representation</span>
+        <span class="concept-tag">APK</span>
+        <span class="concept-tag">Ideology</span>
+      </div>
+    </div>
+
+    <div class="exam-questions">
+      <h4>Exam Practice Questions</h4>
+      <div class="q-list">
+        <div class="q-item">Differentiate between civic nationalism and ethnic nationalism. Which model is more conducive to political stability in multi-ethnic states like Kazakhstan?</div>
+        <div class="q-item">How do Almond and Verba's three types of political culture manifest in different generations of Kazakhstani citizens?</div>
+        <div class="q-item">Analyze the root causes of xenophobia in Kazakhstan and evaluate the effectiveness of the Assembly of People of Kazakhstan as a policy response.</div>
+        <div class="q-item">What ideological currents exist in Kazakhstani society, and why does the space for opposition ideologies remain limited?</div>
+        <div class="q-item">Distinguish between descriptive and substantive representation. To what extent does Kazakhstan's gender quota achieve meaningful representation?</div>
+        <div class="q-item">How did the January 2022 (Qantar) protests reflect shifts in political consciousness and political culture in Kazakhstan?</div>
+        <div class="q-item">Compare chauvinism and xenophobia as political phenomena. Provide specific examples from Kazakhstan's post-independence history.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WEEK 7 ─────────────────────────────────────────────────────── -->
+<section class="week-section" id="week7" data-week="7">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-badge w7">Week 7</span>
+    <div>
+      <div class="week-title">State and Civil Society</div>
+      <div class="week-meta">4 topics · 7 exam questions</div>
+    </div>
+    <span class="week-progress-indicator" id="pi-7"></span>
+    <span class="week-chevron">▾</span>
+  </div>
+  <div class="week-body">
+    <div class="topics-grid">
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">7.1</span>
+          <span class="topic-title">Concept, Nature, and Functions of the State</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>The <span class="keyterm">state</span> is the central concept of political science. <span class="keyterm">Weber</span>: "The state is the entity that claims the monopoly on the legitimate use of physical force within a given territory."</p>
+          <ul>
+            <li>Essential elements: territory, population, government, sovereignty (Montevideo Convention 1933)</li>
+            <li>Functions: internal (law enforcement, welfare, infrastructure) and external (defence, diplomacy)</li>
+            <li><span class="keyterm">Sovereignty</span> = supreme authority within a territory; internal vs. external sovereignty</li>
+            <li>Theories of state origin: social contract (Hobbes, Locke, Rousseau), conquest theory, historical/organic theory</li>
+            <li>Marxist view: state as instrument of class domination</li>
+            <li>Liberal view: state as neutral arbiter of competing interests</li>
+            <li>Modern debate: state capacity vs. state quality</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">7.2</span>
+          <span class="topic-title">Types, Forms, and Regimes of Modern States</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>States are classified by <span class="keyterm">form of government</span> (monarchy/republic), <span class="keyterm">territorial organization</span> (unitary/federal/confederal), and <span class="keyterm">political regime</span> (democratic/authoritarian/totalitarian).</p>
+          <ul>
+            <li>Unitary state: centralized, single sovereign — France, Kazakhstan</li>
+            <li>Federal state: power divided between center and units — USA, Germany, Russia</li>
+            <li><span class="keyterm">Democracy</span>: free elections, rule of law, civil liberties, separation of powers</li>
+            <li><span class="keyterm">Authoritarianism</span>: concentrated power, limited pluralism, no totalizing ideology — e.g. Kazakhstan under Nazarbayev</li>
+            <li><span class="keyterm">Totalitarianism</span>: total state control of public and private life — Nazi Germany, USSR under Stalin</li>
+            <li>Hybrid regimes: competitive authoritarianism (Levitsky & Way) — elections exist but are not free and fair</li>
+            <li>Kazakhstan: classified as authoritarian; post-Qantar: "New Kazakhstan" reform rhetoric vs. continuity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">7.3</span>
+          <span class="topic-title">Civil Society: Definitions, Institutions, Digital Engagement</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Civil society</span> = the realm of organized social life between the family, the market, and the state. Tocqueville, Gramsci, Habermas all offer key frameworks.</p>
+          <ul>
+            <li>Institutions: NGOs, trade unions, religious bodies, media, professional associations, social movements</li>
+            <li>Functions: political socialization, interest aggregation, accountability (watchdog role), public deliberation</li>
+            <li><span class="keyterm">Public sphere</span> (Habermas) — a communicative space for rational-critical debate</li>
+            <li>Digital civil society: social media activism, online petitions, crowdfunding, digital journalism</li>
+            <li>Risks of digital engagement: surveillance, astroturfing, disinformation, digital authoritarianism</li>
+            <li>Gramsci: civil society as site of <span class="keyterm">hegemony</span> — ruling ideas maintained through consent, not just coercion</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">7.4</span>
+          <span class="topic-title">Civil Society Development in Kazakhstan</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>Kazakhstan's civil society is characterized by a controlled, state-managed development model. Genuine independence is constrained by legal restrictions and financial dependence.</p>
+          <ul>
+            <li>Post-Soviet civil society emerged in the 1990s — mostly donor-driven (Soros, USAID)</li>
+            <li>Law on NGOs restricts foreign funding and requires registration; "foreign agent" legislation parallels Russia</li>
+            <li>GONGO phenomenon: Government-Organized NGOs created to simulate civil society</li>
+            <li>Civic Tech Kazakhstan: digital activism via Telegram channels, independent journalism (Factcheck.kz, Vlast.kz)</li>
+            <li>Post-Qantar moment: brief opening then renewed restrictions</li>
+            <li>Business associations (NCC Atameken) as influential civil society actors</li>
+            <li>Key challenge: autonomy and sustainability without state control</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="concepts-box">
+      <h4>⚡ Key Concepts — Week 7</h4>
+      <div class="concepts-tags">
+        <span class="concept-tag">Weberian State</span>
+        <span class="concept-tag">Sovereignty</span>
+        <span class="concept-tag">Social Contract</span>
+        <span class="concept-tag">Unitary vs Federal</span>
+        <span class="concept-tag">Authoritarianism</span>
+        <span class="concept-tag">Totalitarianism</span>
+        <span class="concept-tag">Hybrid Regime</span>
+        <span class="concept-tag">Civil Society</span>
+        <span class="concept-tag">Public Sphere</span>
+        <span class="concept-tag">Hegemony (Gramsci)</span>
+        <span class="concept-tag">GONGO</span>
+        <span class="concept-tag">Digital Civil Society</span>
+      </div>
+    </div>
+
+    <div class="exam-questions">
+      <h4>Exam Practice Questions</h4>
+      <div class="q-list">
+        <div class="q-item">Define the state using Weber's definition and explain why the monopoly on legitimate violence is central to statehood.</div>
+        <div class="q-item">Compare authoritarian and totalitarian regimes with specific examples. Where does Kazakhstan fit on this spectrum?</div>
+        <div class="q-item">What is civil society? Using Habermas's concept of the public sphere, explain its democratic function.</div>
+        <div class="q-item">Analyze the concept of hybrid regimes (competitive authoritarianism). How does this framework apply to post-Soviet states?</div>
+        <div class="q-item">Evaluate the development of civil society in Kazakhstan. What structural constraints limit its effectiveness?</div>
+        <div class="q-item">How does Gramsci's concept of hegemony apply to the relationship between the state and civil society in authoritarian contexts?</div>
+        <div class="q-item">Compare unitary and federal systems of territorial organization. What are the political implications of each model?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WEEK 8 ─────────────────────────────────────────────────────── -->
+<section class="week-section" id="week8" data-week="8">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-badge w8">Week 8</span>
+    <div>
+      <div class="week-title">Mechanisms of Political Representation</div>
+      <div class="week-meta">4 topics · 7 exam questions</div>
+    </div>
+    <span class="week-progress-indicator" id="pi-8"></span>
+    <span class="week-chevron">▾</span>
+  </div>
+  <div class="week-body">
+    <div class="topics-grid">
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">8.1</span>
+          <span class="topic-title">Political Parties: Roles, Types, Functions</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>A <span class="keyterm">political party</span> is an organized group seeking to win governmental power. Parties link citizens to the state and are essential intermediaries in representative democracies.</p>
+          <ul>
+            <li>Functions: candidate recruitment, political socialization, interest aggregation, policy formulation, government formation</li>
+            <li>Types by ideology: liberal, conservative, socialist, nationalist, green, religious</li>
+            <li>Types by organization: cadre parties (elite), mass parties (membership-based), catch-all parties, cartel parties</li>
+            <li><span class="keyterm">Cartel party</span> (Katz & Mair): parties as agents of the state, colonizing state resources</li>
+            <li>Party systems: one-party, two-party, multiparty — implications for governance and accountability</li>
+            <li>Decline of parties: dealignment, anti-establishment sentiment, rise of populism</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">8.2</span>
+          <span class="topic-title">Electoral Systems and Processes</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Electoral systems</span> are the rules that translate votes into seats. The choice of system profoundly shapes party competition and representation.</p>
+          <ul>
+            <li><span class="keyterm">Plurality/Majority</span> systems (FPTP, Two-Round): simple, stable governments, but disproportionate outcomes</li>
+            <li><span class="keyterm">Proportional Representation (PR)</span>: more proportional outcomes, more parties, coalition governments</li>
+            <li><span class="keyterm">Mixed systems</span>: combine elements (Germany's MMP, Russia, Kazakhstan)</li>
+            <li>Duverger's Law: FPTP tends to produce two-party systems</li>
+            <li>Electoral integrity: free, fair, transparent, competitive elections — absence marks authoritarian regimes</li>
+            <li>Kazakhstan: mixed proportional system; elections not meeting international free/fair standards (OSCE observations)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">8.3</span>
+          <span class="topic-title">Social Movements and Political Participation</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Social movements</span> are collective, sustained challenges to authority using disruptive tactics. They are a form of unconventional political participation outside formal party channels.</p>
+          <ul>
+            <li>Political participation spectrum: voting → lobbying → protest → civil disobedience → revolution</li>
+            <li>Resource Mobilization Theory: movements need resources (money, people, networks) to succeed</li>
+            <li>Political Opportunity Structure: movements succeed when the political context is open</li>
+            <li>New Social Movements (Habermas): post-materialist — environmental, feminist, LGBTQ+ rights</li>
+            <li>Digital activism: #MeToo, Arab Spring — the role of social media in mobilization</li>
+            <li>Limitations: repression, co-optation, internal fragmentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">8.4</span>
+          <span class="topic-title">Representation in Kazakhstan: Parties, Elections, System</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>Kazakhstan's representative system is formally pluralist but substantively controlled, with Amanat (formerly Nur Otan) as the dominant party and a weak opposition.</p>
+          <ul>
+            <li>Amanat party: dominant ruling party (formerly Nur Otan); renamed under Tokayev's "New Kazakhstan"</li>
+            <li>Other parties: ADAL, Ak Zhol, Auyl, People's Party — largely loyal opposition or "pocket parties"</li>
+            <li>Mazhilis (lower house) 98 seats; Senate 50 seats (partly appointed by president)</li>
+            <li>Post-Qantar constitutional reforms (2022): reduced presidential term, introduced single mandate districts</li>
+            <li>International monitoring: OSCE/ODIHR consistently identifies irregularities</li>
+            <li>Genuine opposition figures (Mukhtar Ablyazov, Democratic Choice of Kazakhstan) operate from exile or are imprisoned</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="concepts-box">
+      <h4>⚡ Key Concepts — Week 8</h4>
+      <div class="concepts-tags">
+        <span class="concept-tag">Political Party</span>
+        <span class="concept-tag">Cartel Party</span>
+        <span class="concept-tag">FPTP</span>
+        <span class="concept-tag">Proportional Representation</span>
+        <span class="concept-tag">Duverger's Law</span>
+        <span class="concept-tag">Electoral Integrity</span>
+        <span class="concept-tag">Social Movements</span>
+        <span class="concept-tag">Resource Mobilization</span>
+        <span class="concept-tag">Political Opportunity Structure</span>
+        <span class="concept-tag">New Social Movements</span>
+        <span class="concept-tag">Amanat Party</span>
+        <span class="concept-tag">Mazhilis</span>
+      </div>
+    </div>
+
+    <div class="exam-questions">
+      <h4>Exam Practice Questions</h4>
+      <div class="q-list">
+        <div class="q-item">Compare FPTP and proportional representation electoral systems. What are the implications for political parties and coalition government?</div>
+        <div class="q-item">Explain Duverger's Law and assess its validity with reference to comparative examples and Kazakhstan's mixed system.</div>
+        <div class="q-item">Using Resource Mobilization Theory, analyze what factors determine the success or failure of social movements.</div>
+        <div class="q-item">Evaluate the distinction between descriptive and substantive political representation. Why does this matter for political legitimacy?</div>
+        <div class="q-item">Critically assess Kazakhstan's party system. In what sense is it pluralist, and in what sense is it controlled?</div>
+        <div class="q-item">How do new social movements differ from classical labor movements? What does this tell us about changing forms of political participation?</div>
+        <div class="q-item">What constitutional reforms did Kazakhstan introduce after Qantar 2022, and do they represent genuine democratization?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WEEK 9 ─────────────────────────────────────────────────────── -->
+<section class="week-section" id="week9" data-week="9">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-badge w9">Week 9</span>
+    <div>
+      <div class="week-title">National Security in the Age of Digitalization</div>
+      <div class="week-meta">4 topics · 7 exam questions</div>
+    </div>
+    <span class="week-progress-indicator" id="pi-9"></span>
+    <span class="week-chevron">▾</span>
+  </div>
+  <div class="week-body">
+    <div class="topics-grid">
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">9.1</span>
+          <span class="topic-title">Cybersecurity Threats: Cyberattacks, Disinformation, Infrastructure Risks</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Cybersecurity</span> encompasses measures to protect digital systems, networks, and data from attack. It has become a core component of national security doctrine.</p>
+          <ul>
+            <li><span class="keyterm">Cyberattacks</span>: DDoS (Distributed Denial of Service), malware, ransomware, phishing, zero-day exploits</li>
+            <li>Critical infrastructure at risk: power grids, financial systems, water, healthcare (Ukraine power grid hack 2015)</li>
+            <li>State-sponsored cyber operations: APT groups (Advanced Persistent Threats) linked to nation-states</li>
+            <li>Disinformation campaigns: coordinated inauthentic behavior, bot networks, computational propaganda</li>
+            <li>Kazakhstan: targeted by foreign cyber operations; state has developed CERT-KZ, national cybersecurity strategy</li>
+            <li>Supply chain attacks: compromising third-party software used by governments (SolarWinds)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">9.2</span>
+          <span class="topic-title">Deepfakes and Fake News Impact on Politics</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Deepfakes</span> are AI-generated synthetic media (video, audio, image) that convincingly misrepresent real people. They pose acute threats to political trust and information integrity.</p>
+          <ul>
+            <li>Technical basis: Generative Adversarial Networks (GANs) — AI trained to produce realistic forgeries</li>
+            <li>Political uses: fabricated speeches by leaders, election interference, false evidence manufacturing</li>
+            <li><span class="keyterm">Fake news</span>: deliberately false news presented as legitimate journalism</li>
+            <li>Epistemic crisis: "liar's dividend" — deepfakes allow denial of real events (Chesney & Citron)</li>
+            <li>Countermeasures: digital watermarking, AI detection tools, media literacy education</li>
+            <li>Regulatory approaches: EU AI Act, platform content moderation, election integrity laws</li>
+            <li>Kazakhstan: vulnerable due to relatively low media literacy and high social media penetration</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">9.3</span>
+          <span class="topic-title">Information Warfare: Actors, Strategies, Global Responses</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Information warfare</span> = the use of information as a weapon to gain advantage over adversaries. It encompasses psychological operations, propaganda, and cyber influence operations.</p>
+          <ul>
+            <li>Key actors: state intelligence agencies, private contractors, troll farms (IRA Russia), state media (RT, CCTV)</li>
+            <li>Strategies: narrative warfare, identity amplification, wedge-driving, flooding the zone</li>
+            <li>Russian model: Gerasimov Doctrine — hybrid war blending conventional, cyber, and information operations</li>
+            <li>China's "Three Warfares": psychological war, public opinion war, legal warfare</li>
+            <li>Global responses: NATO's STRATCOM COE, EU East StratCom Task Force, national media literacy programs</li>
+            <li>Kazakhstan's position: between Russian and Chinese influence operations; developing own media sovereignty policies</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">9.4</span>
+          <span class="topic-title">E-Government and Cybersecurity in State Institutions</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">E-government</span> refers to the use of digital technology by governments to deliver public services, engage citizens, and improve efficiency. It creates both opportunities and vulnerabilities.</p>
+          <ul>
+            <li>Benefits: efficiency, transparency, accessibility, reduced bureaucracy</li>
+            <li>Kazakhstan: eGov.kz portal, Digital Kazakhstan program, e-ID system — regional leader in digital government</li>
+            <li>Risks: data breaches, centralized data creating single points of failure, surveillance expansion</li>
+            <li>Kazakhstan data leak (2019): 11 million citizen records exposed</li>
+            <li>Digital sovereignty: controlling national internet infrastructure (KazNET, national DNS, HTTPS certificate)</li>
+            <li>Tension: surveillance vs. privacy — e-government used for both citizen service and citizen monitoring</li>
+            <li>International frameworks: ITU Global Cybersecurity Index, Budapest Convention on Cybercrime</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="concepts-box">
+      <h4>⚡ Key Concepts — Week 9</h4>
+      <div class="concepts-tags">
+        <span class="concept-tag">Cybersecurity</span>
+        <span class="concept-tag">DDoS / Ransomware</span>
+        <span class="concept-tag">APT Groups</span>
+        <span class="concept-tag">Critical Infrastructure</span>
+        <span class="concept-tag">Deepfake</span>
+        <span class="concept-tag">GAN Technology</span>
+        <span class="concept-tag">Liar's Dividend</span>
+        <span class="concept-tag">Information Warfare</span>
+        <span class="concept-tag">Gerasimov Doctrine</span>
+        <span class="concept-tag">Hybrid War</span>
+        <span class="concept-tag">E-Government</span>
+        <span class="concept-tag">Digital Sovereignty</span>
+      </div>
+    </div>
+
+    <div class="exam-questions">
+      <h4>Exam Practice Questions</h4>
+      <div class="q-list">
+        <div class="q-item">Explain the concept of critical infrastructure and why its protection is a national security priority. Provide examples of real cyberattacks.</div>
+        <div class="q-item">What are deepfakes, and how do they create an "epistemic crisis" for democratic politics? What policy responses are available?</div>
+        <div class="q-item">Analyze Russia's information warfare strategy. How does the Gerasimov Doctrine conceptualize hybrid conflict?</div>
+        <div class="q-item">Compare Chinese and Russian approaches to information warfare. What are their objectives and methods?</div>
+        <div class="q-item">Evaluate Kazakhstan's e-government development. What are its achievements and what cybersecurity risks does it create?</div>
+        <div class="q-item">How does disinformation threaten electoral integrity? What institutional and technical responses have been developed?</div>
+        <div class="q-item">Discuss the tension between digital surveillance and civil liberties. How should states balance security needs with privacy rights?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WEEK 10 ────────────────────────────────────────────────────── -->
+<section class="week-section" id="week10" data-week="10">
+  <div class="week-header" onclick="toggleWeek(this)">
+    <span class="week-badge w10">Week 10</span>
+    <div>
+      <div class="week-title">World Politics and Modern International Relations</div>
+      <div class="week-meta">4 topics · 7 exam questions</div>
+    </div>
+    <span class="week-progress-indicator" id="pi-10"></span>
+    <span class="week-chevron">▾</span>
+  </div>
+  <div class="week-body">
+    <div class="topics-grid">
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">10.1</span>
+          <span class="topic-title">Theories of International Relations</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>IR theories provide frameworks for understanding why states act as they do and how the international system is structured. The three main paradigms are <span class="keyterm">realism</span>, <span class="keyterm">liberalism</span>, and <span class="keyterm">constructivism</span>.</p>
+          <ul>
+            <li><span class="keyterm">Realism</span>: states are primary actors, international anarchy, self-help, power maximization (Morgenthau, Waltz)</li>
+            <li>Structural Realism (Waltz): system structure (polarity) shapes state behavior</li>
+            <li><span class="keyterm">Liberalism</span>: institutions, interdependence, and democracy reduce conflict (Kant's democratic peace, Keohane & Nye)</li>
+            <li><span class="keyterm">Constructivism</span>: ideas, norms, and identities shape interests and behavior (Wendt: "anarchy is what states make of it")</li>
+            <li>Critical theories: Marxism/dependency theory, feminism, postcolonialism</li>
+            <li>Application: Kazakhstan — multi-vector foreign policy best explained by realist survival logic in complex neighborhood</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">10.2</span>
+          <span class="topic-title">Globalization vs. Westernization</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Globalization</span> refers to increasing interconnectedness of economies, cultures, and politics. <span class="keyterm">Westernization</span> is the spread of Western (primarily American/European) cultural, economic, and political norms.</p>
+          <ul>
+            <li>Globalization dimensions: economic (trade, FDI), cultural (media, consumption), political (institutions, norms)</li>
+            <li>Westernization critique: cultural imperialism, homogenization, erosion of local identities</li>
+            <li>Glocalization (Robertson): global and local elements hybridize rather than one replacing the other</li>
+            <li>Huntington's "Clash of Civilizations": civilizational identity as the axis of future conflict</li>
+            <li>Globalization backlash: populist nationalism, trade protectionism, cultural conservatism</li>
+            <li>Kazakhstan: navigates globalization while protecting Kazakh cultural identity — "Ruhani Zhangyru" as response</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">10.3</span>
+          <span class="topic-title">Modernization and Political Development Theories</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p><span class="keyterm">Modernization theory</span> posits a universal path from traditional to modern society. Political development theories ask: what conditions lead to democracy and stable governance?</p>
+          <ul>
+            <li>Classical modernization (Rostow's Stages): economic development drives political liberalization</li>
+            <li>Lipset's hypothesis: democracy correlates with wealth ("No bourgeoisie, no democracy" — Barrington Moore)</li>
+            <li>Critique: modernization theory is Eurocentric, linear, and ignores power dynamics</li>
+            <li>Dependency theory (Frank, Cardoso): underdevelopment is caused by global capitalism exploiting the periphery</li>
+            <li>Huntington's institutionalism: strong institutions (not wealth) produce political order</li>
+            <li>Kazakhstan: rapid economic growth has not led to democratization — challenges the Lipset hypothesis</li>
+            <li>Post-Washington Consensus: good governance, institutions, local context matter more than markets alone</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <span class="topic-num">10.4</span>
+          <span class="topic-title">Global Actors and Balance of Power</span>
+          <span class="topic-chevron">▶</span>
+        </div>
+        <div class="topic-body">
+          <p>The <span class="keyterm">balance of power</span> is a realist concept: states align to prevent any single state from achieving hegemony. In contemporary IR, the balance involves multiple actors beyond states.</p>
+          <ul>
+            <li>Polarity: unipolar (1991–2008), now contested multipolarity — US, China, Russia, EU as major poles</li>
+            <li>Non-state actors: multinational corporations (MNCs), NGOs, terrorist organizations, international organizations</li>
+            <li>IOs: UN, WTO, IMF, World Bank, NATO, SCO, CSTO, EAEU</li>
+            <li>China's rise: Belt and Road Initiative (BRI), economic statecraft as power projection</li>
+            <li>US-China strategic competition: technology, trade, Taiwan, South China Sea</li>
+            <li>Kazakhstan's position: between Russia (EAEU, CSTO), China (BRI, SCO), and the West (diversification policy)</li>
+            <li>Middle powers: states like Kazakhstan pursuing multi-vector policies to maximize autonomy</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="concepts-box">
+      <h4>⚡ Key Concepts — Week 10</h4>
+      <div class="concepts-tags">
+        <span class="concept-tag">Realism</span>
+        <span class="concept-tag">Liberalism (IR)</span>
+        <span class="concept-tag">Constructivism</span>
+        <span class="concept-tag">Anarchy (IR)</span>
+        <span class="concept-tag">Democratic Peace</span>
+        <span class="concept-tag">Globalization</span>
+        <span class="concept-tag">Westernization</span>
+        <span class="concept-tag">Glocalization</span>
+        <span class="concept-tag">Clash of Civilizations</span>
+        <span class="concept-tag">Modernization Theory</span>
+        <span class="concept-tag">Dependency Theory</span>
+        <span class="concept-tag">Balance of Power</span>
+        <span class="concept-tag">Multipolarity</span>
+        <span class="concept-tag">Belt and Road</span>
+        <span class="concept-tag">Multi-vector Policy</span>
+      </div>
+    </div>
+
+    <div class="exam-questions">
+      <h4>Exam Practice Questions</h4>
+      <div class="q-list">
+        <div class="q-item">Compare realist and liberal theories of international relations. Which better explains the behavior of great powers in the 21st century?</div>
+        <div class="q-item">What is Wendt's constructivist argument that "anarchy is what states make of it"? How does this challenge realist assumptions?</div>
+        <div class="q-item">Distinguish globalization from Westernization. Is globalization culturally neutral, or does it inherently promote Western values?</div>
+        <div class="q-item">Evaluate modernization theory's claim that economic development leads to democracy, using Kazakhstan as a case study.</div>
+        <div class="q-item">Analyze the dependency theory critique of modernization. How relevant is it to Central Asia's economic development?</div>
+        <div class="q-item">Describe the current balance of power in international relations. Is the world becoming multipolar, and what are the implications?</div>
+        <div class="q-item">Analyze Kazakhstan's "multi-vector" foreign policy. Which IR theory best explains this approach, and how sustainable is it?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="search-no-results" id="search-no-results">
+  <div style="font-size:2rem;margin-bottom:12px">🔍</div>
+  <div>No topics found for "<span id="search-term-display"></span>"</div>
+  <div style="font-size:0.82rem;margin-top:8px;color:var(--text-dim)">Try a different keyword or check spelling</div>
+</div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- ── FLASHCARD MODE ─────────────────────────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="flashcard-mode">
+  <div class="fc-header">
+    <h2>🃏 Flashcards</h2>
+    <p>Click a card to reveal the answer. Mark what you know.</p>
+  </div>
+  <div class="fc-controls">
+    <select class="fc-filter" id="fc-week-filter">
+      <option value="all">All Weeks</option>
+      <option value="6">Week 6 — Ideologies</option>
+      <option value="7">Week 7 — State & Civil Society</option>
+      <option value="8">Week 8 — Representation</option>
+      <option value="9">Week 9 — Security</option>
+      <option value="10">Week 10 — World Politics</option>
+    </select>
+    <span class="fc-counter" id="fc-counter">Card 1 of 40</span>
+    <button class="btn-fc" onclick="shuffleCards()">🔀 Shuffle</button>
+  </div>
+  <div class="fc-arena">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-label">CONCEPT</div>
+          <div class="fc-text" id="fc-front-text">Loading…</div>
+          <div class="fc-hint">Click to reveal definition</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-label">DEFINITION</div>
+          <div class="fc-text" id="fc-back-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button class="btn-fc" onclick="prevCard()">← Previous</button>
+    <button class="btn-fc primary" onclick="nextCard()">Next →</button>
+  </div>
+  <div class="fc-known-bar">
+    <button class="btn-known no" onclick="markCard(false)">✗ Still Learning</button>
+    <button class="btn-known yes" onclick="markCard(true)">✓ Got It</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- ── QUIZ MODE ──────────────────────────────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="quiz-mode">
+  <div class="quiz-header">
+    <h2>✏️ Knowledge Quiz</h2>
+    <p>Test yourself on Weeks 6–10. Instant feedback on each answer.</p>
+  </div>
+  <div class="quiz-meta">
+    <select class="quiz-filter" id="quiz-week-filter" onchange="initQuiz()">
+      <option value="all">All Weeks</option>
+      <option value="6">Week 6</option>
+      <option value="7">Week 7</option>
+      <option value="8">Week 8</option>
+      <option value="9">Week 9</option>
+      <option value="10">Week 10</option>
+    </select>
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-bar-wrap"><div class="quiz-progress-bar-fill" id="quiz-prog-fill" style="width:0%"></div></div>
+      <span id="quiz-prog-label" style="font-size:0.78rem;color:var(--text-muted);white-space:nowrap">0 / 0</span>
+    </div>
+    <span id="quiz-score-inline" style="font-size:0.85rem;color:var(--text-muted)">Score: 0</span>
+  </div>
+  <div class="quiz-arena" id="quiz-arena"></div>
+  <div class="quiz-nav">
+    <button class="btn-quiz" onclick="initQuiz()">🔄 Restart</button>
+    <button class="btn-quiz primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+  </div>
+</div>
+
+<footer>
+  Built for <span>Astana IT University</span> · Political Science Exam Prep · Weeks 6–10
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════ */
+/* DATA                                                            */
+/* ═══════════════════════════════════════════════════════════════ */
+const FLASHCARDS = [
+  // Week 6
+  {week:6, q:"Chauvinism", a:"Aggressive, exaggerated belief in the superiority of one's own group (national, ethnic, gender). In Kazakhstan, often manifests as ethnic Kazakh supremacy discourse targeting minorities."},
+  {week:6, q:"Civic Nationalism", a:"Nationalism based on shared citizenship, laws, and political values rather than ethnicity or religion. Contrasts with ethnic nationalism and promotes inclusive national identity."},
+  {week:6, q:"Ethnic Nationalism", a:"Nationalism rooted in shared ethnic heritage, language, and culture. Excludes those outside the ethnic group and can generate discrimination and conflict."},
+  {week:6, q:"Xenophobia", a:"Fear or hostility toward foreigners or perceived outsiders. In Kazakhstan, directed at Chinese migrants, Central Asian workers, and others perceived as economic or cultural threats."},
+  {week:6, q:"Political Culture (Almond & Verba)", a:"The pattern of individual attitudes and orientations toward politics. Three types: parochial (apathetic), subject (passive compliance), and participant (active engagement)."},
+  {week:6, q:"Qantar (January 2022)", a:"Mass protests in Kazakhstan triggered by fuel price hikes that escalated into broader demands for political reform. Government crackdown followed; marked a generational shift in political consciousness."},
+  {week:6, q:"Kazakhization", a:"Post-independence policies promoting the Kazakh language, culture, and ethnic Kazakhs in public institutions, often at the expense of Russian-speaking minorities."},
+  {week:6, q:"Descriptive vs Substantive Representation", a:"Descriptive: being represented by someone of your group (presence). Substantive: having your interests actively advocated. A female MP may be descriptive but not substantive representation."},
+  {week:6, q:"Gender Quota", a:"A legal requirement that a minimum percentage of political candidates or officeholders be women. Kazakhstan has a 30% quota but substantive representation remains limited."},
+  {week:6, q:"Assembly of People of Kazakhstan (APK)", a:"A state advisory body established to promote inter-ethnic harmony in Kazakhstan. Often criticized as a state-managed mechanism that limits genuine civil society engagement."},
+
+  // Week 7
+  {week:7, q:"Weber's Definition of the State", a:"'A human community that (successfully) claims the monopoly on the legitimate use of physical force within a given territory.' Territory, legitimacy, and monopoly on violence are key."},
+  {week:7, q:"Sovereignty", a:"The supreme, independent authority of a state over its territory and population. Internal sovereignty = authority over citizens; External sovereignty = recognition by other states."},
+  {week:7, q:"Social Contract Theory", a:"Political theory that legitimate government derives from an agreement among individuals. Hobbes: absolute sovereign for security; Locke: limited government protecting rights; Rousseau: general will."},
+  {week:7, q:"Authoritarian Regime", a:"A regime with concentrated political power, limited pluralism, no elaborate guiding ideology, no extensive political mobilization. Leaders rule by control rather than totalizing ideology."},
+  {week:7, q:"Totalitarian Regime", a:"A regime seeking total control over all aspects of public and private life, using extensive mobilization, official ideology, and terror. Examples: Nazi Germany, Stalinist USSR."},
+  {week:7, q:"Competitive Authoritarianism (Levitsky & Way)", a:"A hybrid regime type where formal democratic institutions exist but incumbents systematically abuse state resources to ensure their own re-election. Elections occur but are not free and fair."},
+  {week:7, q:"Civil Society", a:"The realm of organized social life between the family, market, and state — NGOs, trade unions, media, religious bodies. Functions as a check on state power and a space for citizen engagement."},
+  {week:7, q:"Public Sphere (Habermas)", a:"A space of communicative rationality where private citizens debate public affairs rationally and critically, forming public opinion that holds state power accountable."},
+  {week:7, q:"Hegemony (Gramsci)", a:"The dominance of a ruling class maintained through consent rather than coercion — by shaping the 'common sense' of society through culture, education, and media. Civil society is the arena where hegemony operates."},
+  {week:7, q:"GONGO", a:"Government-Organized Non-Governmental Organization. A state-created entity designed to simulate civil society while actually serving government interests. Common in Kazakhstan and other post-Soviet states."},
+
+  // Week 8
+  {week:8, q:"Political Party", a:"An organized group seeking to capture governmental power through electoral competition. Functions include candidate recruitment, political socialization, interest aggregation, and policy formulation."},
+  {week:8, q:"Cartel Party (Katz & Mair)", a:"A party that has become colonized by the state — relying on state resources (public funding, patronage) and colluding with other parties to exclude new entrants. Weakens democratic competition."},
+  {week:8, q:"FPTP Electoral System", a:"First Past the Post — candidate with most votes wins regardless of majority. Tends to produce two-party systems, disproportionate outcomes, and wasted votes."},
+  {week:8, q:"Proportional Representation", a:"An electoral system where seats are allocated proportionally to vote share. Produces more representative outcomes and multiparty systems but can lead to governmental instability."},
+  {week:8, q:"Duverger's Law", a:"The tendency of plurality/FPTP systems to produce two-party systems (strategic voting squeezes out third parties), while PR systems produce multiparty systems."},
+  {week:8, q:"Resource Mobilization Theory", a:"Social movements succeed when they can mobilize resources: money, members, expertise, media access, and organizational capacity. Counters earlier theories focusing on grievances alone."},
+  {week:8, q:"Political Opportunity Structure", a:"The degree of openness or vulnerability of the political system to social movement challenges. Movements are more likely to succeed when elites are divided, allies exist, or repression is low."},
+  {week:8, q:"New Social Movements", a:"Post-1960s movements focused on identity, culture, and post-material values (environment, gender, peace) rather than class interests. Associated with Habermas's 'colonization of the lifeworld.'"},
+  {week:8, q:"Amanat Party", a:"Kazakhstan's dominant ruling party (renamed from Nur Otan in 2022). Controls the Mazhilis; associated with former president Nazarbayev, though formal leadership changed under Tokayev."},
+  {week:8, q:"Electoral Integrity", a:"The extent to which elections conform to international standards of being free, fair, competitive, and transparent. Assessed by OSCE/ODIHR and other international monitors."},
+
+  // Week 9
+  {week:9, q:"DDoS Attack", a:"Distributed Denial of Service — overwhelming a server with traffic from many sources until it crashes. A common form of cyberattack targeting government websites, banks, and critical infrastructure."},
+  {week:9, q:"Advanced Persistent Threat (APT)", a:"A sophisticated, often state-sponsored cyber operation maintaining prolonged, covert access to a target's systems to steal data, disrupt operations, or position for future attacks."},
+  {week:9, q:"Deepfake", a:"AI-generated synthetic media using GANs to convincingly depict people saying or doing things they did not. Poses threats to political trust, election integrity, and criminal justice."},
+  {week:9, q:"Liar's Dividend (Chesney & Citron)", a:"The ability of actors to deny real events by claiming they are deepfakes. Even if deepfake technology isn't used, its existence allows plausible deniability of authentic footage."},
+  {week:9, q:"Gerasimov Doctrine", a:"Russia's approach to hybrid warfare integrating conventional military, cyber, information operations, economic pressure, and political subversion in a coordinated campaign below the threshold of declared war."},
+  {week:9, q:"Information Warfare", a:"The strategic use of information — disinformation, propaganda, cyberattacks — to influence adversaries' perceptions, decisions, and behavior. A core component of 21st-century conflict."},
+  {week:9, q:"Digital Sovereignty", a:"A state's ability to control its own digital infrastructure, data flows, and internet environment. Kazakhstan has implemented national internet routing, national HTTPS certificates, and content filtering."},
+  {week:9, q:"E-Government", a:"The use of digital technologies by governments to deliver public services, engage citizens, and increase efficiency. Kazakhstan's eGov.kz is a regional leader but creates new cybersecurity vulnerabilities."},
+
+  // Week 10
+  {week:10, q:"Realism (IR)", a:"States are the primary IR actors; the international system is anarchic; states pursue power and security in a self-help world. Key thinkers: Morgenthau (classical), Waltz (structural/neorealism)."},
+  {week:10, q:"Liberalism (IR)", a:"Institutions, economic interdependence, and democracy reduce conflict. Democratic Peace Theory: democracies don't fight each other. Key thinkers: Kant, Keohane & Nye (neoliberal institutionalism)."},
+  {week:10, q:"Constructivism (IR)", a:"Ideas, norms, and identities — not just material factors — shape state interests and behavior. Wendt: 'Anarchy is what states make of it.' Social construction of international reality."},
+  {week:10, q:"Globalization", a:"The accelerating integration of economies, cultures, and polities across the world. Involves trade liberalization, cultural flows, transnational governance, and rising interconnectedness."},
+  {week:10, q:"Glocalization (Robertson)", a:"The hybridization of global and local — global forces are adapted and transformed by local cultures rather than simply replacing them. Challenges simple Westernization narratives."},
+  {week:10, q:"Clash of Civilizations (Huntington)", a:"The post-Cold War thesis that major conflicts will occur along cultural/civilizational fault lines (Western, Islamic, Sinic, etc.) rather than ideological ones. Highly contested but influential."},
+  {week:10, q:"Modernization Theory (Lipset)", a:"Economic development creates conditions favorable to democracy — a rising middle class, educated population, and pluralist interests. 'No bourgeoisie, no democracy' (Barrington Moore)."},
+  {week:10, q:"Dependency Theory", a:"Underdevelopment in the Global South is caused by its structural position in the capitalist world system — core countries exploit the periphery, preventing independent development. (Frank, Cardoso, Wallerstein)"},
+  {week:10, q:"Balance of Power", a:"A realist concept: states form alliances to prevent any single state from achieving hegemony over the system. Currently challenged by US-China bipolarity and emerging multipolarity."},
+  {week:10, q:"Multi-vector Foreign Policy", a:"Kazakhstan's strategy of maintaining balanced relationships with Russia, China, the West, and other actors to maximize strategic autonomy and minimize dependence on any single power."},
+];
+
+const QUIZ_QUESTIONS = [
+  // Week 6
+  {week:6, q:"Which concept describes nationalism based on shared citizenship and political values rather than ethnicity?", opts:["Ethnic nationalism","Civic nationalism","Chauvinism","Primordialism"], ans:1, exp:"Civic nationalism defines membership through shared political ideals, contrasting with ethnic nationalism which defines it through heritage."},
+  {week:6, q:"Almond and Verba identified three types of political culture. Which is characterized by active citizen participation?", opts:["Parochial","Subject","Participant","Hegemonic"], ans:2, exp:"Participant political culture involves citizens who are actively engaged in political processes."},
+  {week:6, q:"The January 2022 events in Kazakhstan are known as:", opts:["Jeltoqsan","Qantar","Zeltyi Oktober","Baikonur protests"], ans:1, exp:"Qantar (January in Kazakh) refers to the mass protests of January 2022 that began over fuel prices and escalated into broader political demands."},
+  {week:6, q:"Descriptive representation means:", opts:["Advocating for group interests","Having someone from your group in office","Proportional vote allocation","Policy outcome equality"], ans:1, exp:"Descriptive representation = being represented by someone who 'looks like you' (same group). Substantive representation = having your interests promoted."},
+  {week:6, q:"The 'Liar's Dividend' is most closely associated with which threat?", opts:["Cyberattacks","Deepfakes","Electoral fraud","Chauvinism"], ans:1, exp:"The Liar's Dividend (Chesney & Citron) refers to how deepfake technology enables actors to deny authentic footage by claiming it's fabricated."},
+  {week:6, q:"GONGOs are best described as:", opts:["Genuine grassroots NGOs","State-created organizations simulating civil society","International human rights bodies","Trade unions in post-Soviet states"], ans:1, exp:"GONGOs (Government-Organized NGOs) are created by states to simulate civil society while serving state interests."},
+
+  // Week 7
+  {week:7, q:"Weber defined the state as the entity that claims monopoly on:", opts:["Taxation","Legitimate use of physical force","Foreign policy","Legislative authority"], ans:1, exp:"Weber's famous definition: the state claims the monopoly on the legitimate use of physical force within a given territory."},
+  {week:7, q:"Competitive authoritarianism (Levitsky & Way) is characterized by:", opts:["No elections","Free and fair elections","Elections that exist but aren't genuinely competitive","Military dictatorship"], ans:2, exp:"Competitive authoritarianism features formal democratic institutions but incumbents systematically skew the playing field in their favor."},
+  {week:7, q:"Habermas's 'public sphere' refers to:", opts:["The legislative chamber","A space for rational-critical public debate","State propaganda apparatus","The media as state control"], ans:1, exp:"The public sphere is a communicative space where citizens debate public affairs rationally, forming public opinion that holds power accountable."},
+  {week:7, q:"Gramsci's concept of hegemony explains how ruling classes maintain power through:", opts:["Military force","Consent and cultural dominance","Electoral manipulation","Economic coercion"], ans:1, exp:"Gramsci argued that ruling classes maintain dominance primarily through consent — shaping the 'common sense' via culture, education, and civil society."},
+  {week:7, q:"Which is NOT a key element of statehood under the Montevideo Convention?", opts:["Territory","Population","Nuclear weapons","Government"], ans:2, exp:"The Montevideo Convention (1933) specifies: territory, population, permanent government, and capacity to enter international relations. Nuclear weapons are not required."},
+  {week:7, q:"A federal state differs from a unitary state in that:", opts:["It has no constitution","Power is divided between central and regional governments","It is always a democracy","It has no military"], ans:1, exp:"In a federal state, sovereign power is constitutionally divided between a central government and regional units (states/provinces/cantons)."},
+
+  // Week 8
+  {week:8, q:"Duverger's Law predicts that FPTP electoral systems tend to produce:", opts:["Multiparty systems","Two-party systems","One-party states","Coalition governments"], ans:1, exp:"Duverger's Law: FPTP encourages strategic voting that squeezes out third parties, leading to two-party dominance. PR systems produce multiparty systems."},
+  {week:8, q:"Resource Mobilization Theory emphasizes that social movements succeed because of:", opts:["Intensity of grievances","Access to resources like money, networks, and expertise","Charismatic leadership alone","Public sympathy"], ans:1, exp:"Resource Mobilization Theory argues that resources (money, members, networks, expertise) — not just grievances — determine movement success."},
+  {week:8, q:"The Katz & Mair concept of the 'cartel party' refers to parties that:", opts:["Win elections through fraud","Collude to share state resources and exclude new entrants","Form cartels with corporations","Operate underground"], ans:1, exp:"Cartel parties collude with other established parties to share state resources (public funding, patronage) and erect barriers against new competitors."},
+  {week:8, q:"New Social Movements are primarily characterized by:", opts:["Class-based demands","Post-material identity and cultural concerns","Armed struggle","Ethnically-based mobilization"], ans:1, exp:"New Social Movements (NSMs) focus on post-material values — environment, gender equality, peace — rather than traditional class-based economic demands."},
+  {week:8, q:"Kazakhstan's lower house of parliament is called:", opts:["Senate","Seimas","Mazhilis","Duma"], ans:2, exp:"The Mazhilis is Kazakhstan's lower house (98 seats). The Senate is the upper house (50 seats, some appointed by the president)."},
+  {week:8, q:"Proportional Representation electoral systems tend to produce:", opts:["Two-party systems","Majoritarian outcomes","Multiparty coalitions","Single-party dominance"], ans:2, exp:"PR allocates seats proportionally to vote share, typically producing multiparty systems and coalition governments."},
+
+  // Week 9
+  {week:9, q:"A DDoS attack works by:", opts:["Stealing passwords","Overwhelming servers with traffic from multiple sources","Injecting malicious code","Phishing executives"], ans:1, exp:"DDoS (Distributed Denial of Service) floods a target server with traffic from many compromised computers, making it unavailable."},
+  {week:9, q:"The Gerasimov Doctrine is associated with:", opts:["US counterterrorism strategy","Russian hybrid warfare approach","Chinese Three Warfares","NATO's cyber defense policy"], ans:1, exp:"The Gerasimov Doctrine describes Russia's approach blending conventional and unconventional tools: information operations, cyber, economic pressure, and proxies."},
+  {week:9, q:"Deepfakes are primarily generated using:", opts:["Basic video editing software","Generative Adversarial Networks (GANs)","Manual animation","Photoshop"], ans:1, exp:"Deepfakes use GANs — two competing neural networks where a generator creates fake media and a discriminator tries to detect fakes, iteratively improving realism."},
+  {week:9, q:"Digital sovereignty refers to:", opts:["The right to vote online","State control over its own digital infrastructure and data","Internet freedom for citizens","Open source governance"], ans:1, exp:"Digital sovereignty = a state's ability to control its internet infrastructure, routing, and data flows, reducing dependence on foreign platforms."},
+  {week:9, q:"Which international framework addresses cybercrime cooperation?", opts:["Kyoto Protocol","Budapest Convention","Paris Agreement","Geneva Conventions"], ans:1, exp:"The Budapest Convention on Cybercrime (2001) is the main international treaty promoting cooperation on cybercrime investigation and law."},
+  {week:9, q:"Kazakhstan's national e-government portal is:", opts:["eServices.gov.kz","eGov.kz","Digital.kz","KazGov.net"], ans:1, exp:"eGov.kz is Kazakhstan's national e-government platform, providing public services digitally and recognized as a regional leader in digital governance."},
+
+  // Week 10
+  {week:10, q:"Wendt's famous constructivist claim is:", opts:["Anarchy is natural","Anarchy is what states make of it","States are rational actors","Power is the only currency"], ans:1, exp:"Wendt argues that anarchy — the lack of world government — has no fixed effects. Its meaning depends on the identities, norms, and practices states develop through interaction."},
+  {week:10, q:"The Democratic Peace Theory argues that:", opts:["Democracies are more aggressive","Democracies rarely go to war with each other","Democracies always win wars","Democracy spreads through conflict"], ans:1, exp:"The Democratic Peace Theory (associated with Kant and Doyle) holds that liberal democracies very rarely go to war with each other, a key liberal IR finding."},
+  {week:10, q:"Dependency Theory was developed primarily to explain:", opts:["Why democracies fail","Why the Global South remains underdeveloped","How states balance power","Why wars occur"], ans:1, exp:"Dependency Theory (Frank, Cardoso, Wallerstein) argues the Global South is kept underdeveloped by its structural position as periphery supplying raw materials to the core."},
+  {week:10, q:"Kazakhstan's 'multi-vector foreign policy' is best explained by which IR theory?", opts:["Pure liberalism","Constructivism","Realist power-balancing logic","Marxist dependency theory"], ans:2, exp:"Multi-vector policy — balancing Russia, China, and the West — is a classic realist survival strategy: hedging against dependence by diversifying great power relationships."},
+  {week:10, q:"Huntington's 'Clash of Civilizations' predicts future conflicts will primarily be along:", opts:["Class lines","Civilizational/cultural fault lines","Ideological divides","Economic inequality"], ans:1, exp:"Huntington argued that post-Cold War conflicts would be driven by civilizational identity (Western, Islamic, Sinic, etc.) rather than ideology or class."},
+  {week:10, q:"Glocalization (Robertson) suggests globalization:", opts:["Replaces local cultures with Western norms","Hybridizes with local cultures to produce new forms","Causes civilizational clash","Reduces global inequality"], ans:1, exp:"Glocalization describes how global influences are adapted and transformed by local cultures — neither a simple Westernization nor a wholesale rejection of the global."},
+];
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* STATE                                                           */
+/* ═══════════════════════════════════════════════════════════════ */
+let currentMode = 'study';
+let fcIndex = 0;
+let fcCards = [...FLASHCARDS];
+let fcKnown = new Set(JSON.parse(localStorage.getItem('fc_known')||'[]'));
+let quizQs = [];
+let quizIdx = 0;
+let quizScore = 0;
+let weekRead = new Set(JSON.parse(localStorage.getItem('weeks_read')||'[]'));
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* THEME                                                           */
+/* ═══════════════════════════════════════════════════════════════ */
+const themeToggle = document.getElementById('theme-toggle');
+let isDark = localStorage.getItem('theme') !== 'light';
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', isDark?'dark':'light');
+  themeToggle.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark?'dark':'light');
+}
+applyTheme();
+themeToggle.addEventListener('click',()=>{ isDark=!isDark; applyTheme(); });
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* STUDY MODE TOGGLE                                               */
+/* ═══════════════════════════════════════════════════════════════ */
+const studyModeBtn = document.getElementById('study-mode-btn');
+studyModeBtn.addEventListener('click',()=>{
+  document.body.classList.toggle('study-mode');
+  studyModeBtn.classList.toggle('active');
+});
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* MODE TABS                                                       */
+/* ═══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMode = btn.dataset.mode;
+    document.getElementById('study-mode-content').style.display = currentMode==='study' ? 'flex' : 'none';
+    document.getElementById('flashcard-mode').classList.toggle('active', currentMode==='flashcards');
+    document.getElementById('quiz-mode').classList.toggle('active', currentMode==='quiz');
+    document.getElementById('search-wrap').style.display = currentMode==='study' ? 'block' : 'none';
+    document.getElementById('progress-strip').style.display = currentMode==='study' ? 'block' : 'none';
+    if(currentMode==='flashcards') renderFlashcard();
+    if(currentMode==='quiz') initQuiz();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* WEEK / TOPIC TOGGLES                                           */
+/* ═══════════════════════════════════════════════════════════════ */
+function toggleWeek(header){
+  const section = header.closest('.week-section');
+  section.classList.toggle('open');
+  const week = section.dataset.week;
+  if(section.classList.contains('open')){
+    weekRead.add(week);
+    localStorage.setItem('weeks_read', JSON.stringify([...weekRead]));
+    updateProgress();
+  }
+}
+function toggleTopic(header){
+  const topic = header.closest('.topic');
+  topic.classList.toggle('open');
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* PROGRESS                                                        */
+/* ═══════════════════════════════════════════════════════════════ */
+function updateProgress(){
+  const pct = Math.round((weekRead.size/5)*100);
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('progress-pct').textContent = pct+'%';
+  [6,7,8,9,10].forEach(w=>{
+    const dot = document.getElementById('dot-w'+w);
+    const pi = document.getElementById('pi-'+w);
+    if(dot) dot.classList.toggle('done', weekRead.has(String(w)));
+    if(pi) pi.classList.toggle('done', weekRead.has(String(w)));
+  });
+}
+updateProgress();
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* SEARCH                                                          */
+/* ═══════════════════════════════════════════════════════════════ */
+const searchInput = document.getElementById('search-input');
+const searchClear = document.getElementById('search-clear');
+let searchTimer;
+
+searchInput.addEventListener('input',()=>{
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(doSearch, 200);
+  searchClear.classList.toggle('visible', searchInput.value.length>0);
+});
+searchClear.addEventListener('click',()=>{
+  searchInput.value='';
+  searchClear.classList.remove('visible');
+  doSearch();
+});
+
+function doSearch(){
+  const term = searchInput.value.trim().toLowerCase();
+  document.getElementById('search-term-display').textContent = searchInput.value;
+  const weeks = document.querySelectorAll('.week-section');
+  let anyVisible = false;
+
+  weeks.forEach(week=>{
+    if(!term){ week.style.display=''; return; }
+    const weekText = week.textContent.toLowerCase();
+    if(weekText.includes(term)){
+      week.style.display='';
+      anyVisible=true;
+      if(!week.classList.contains('open')){
+        week.classList.add('open');
+      }
+      // highlight in topics
+      week.querySelectorAll('.topic-title,.topic-body p,.topic-body li').forEach(el=>{
+        el.innerHTML = el.textContent.replace(
+          new RegExp(`(${escapeReg(searchInput.value)})`, 'gi'),
+          '<span class="search-highlight">$1</span>'
+        );
+      });
+    } else {
+      week.style.display='none';
+    }
+  });
+
+  document.getElementById('search-no-results').classList.toggle('show', !!term && !anyVisible);
+
+  if(!term){
+    document.querySelectorAll('.search-highlight').forEach(el=>{
+      el.outerHTML = el.textContent;
+    });
+    weeks.forEach(w=>{ w.style.display=''; });
+    document.getElementById('search-no-results').classList.remove('show');
+  }
+}
+
+function escapeReg(str){ return str.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* FLASHCARDS                                                      */
+/* ═══════════════════════════════════════════════════════════════ */
+document.getElementById('fc-week-filter').addEventListener('change', filterCards);
+
+function filterCards(){
+  const wk = document.getElementById('fc-week-filter').value;
+  fcCards = wk==='all' ? [...FLASHCARDS] : FLASHCARDS.filter(c=>c.week==wk);
+  fcIndex = 0;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderFlashcard();
+}
+
+function renderFlashcard(){
+  if(!fcCards.length){ return; }
+  const card = fcCards[fcIndex];
+  document.getElementById('fc-front-text').textContent = card.q;
+  document.getElementById('fc-back-text').textContent = card.a;
+  document.getElementById('fc-counter').textContent = `Card ${fcIndex+1} of ${fcCards.length} · ${fcKnown.size} known`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard(){ document.getElementById('flashcard').classList.toggle('flipped'); }
+
+function nextCard(){
+  fcIndex = (fcIndex+1) % fcCards.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  setTimeout(renderFlashcard, 150);
+}
+
+function prevCard(){
+  fcIndex = (fcIndex-1+fcCards.length) % fcCards.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  setTimeout(renderFlashcard, 150);
+}
+
+function shuffleCards(){
+  for(let i=fcCards.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];
+  }
+  fcIndex=0;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderFlashcard();
+}
+
+function markCard(known){
+  const card = fcCards[fcIndex];
+  if(known){ fcKnown.add(card.q); } else { fcKnown.delete(card.q); }
+  localStorage.setItem('fc_known', JSON.stringify([...fcKnown]));
+  nextCard();
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* QUIZ                                                             */
+/* ═══════════════════════════════════════════════════════════════ */
+function initQuiz(){
+  const wk = document.getElementById('quiz-week-filter').value;
+  const pool = wk==='all' ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q=>q.week==wk);
+  // Shuffle
+  for(let i=pool.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  quizQs = pool;
+  quizIdx = 0;
+  quizScore = 0;
+  document.getElementById('quiz-next-btn').style.display='none';
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  const arena = document.getElementById('quiz-arena');
+  if(quizIdx >= quizQs.length){
+    showQuizResults(); return;
+  }
+  const q = quizQs[quizIdx];
+  const letters = ['A','B','C','D'];
+  const weekColors = {6:'var(--w6)',7:'var(--w7)',8:'var(--w8)',9:'var(--w9)',10:'var(--w10)'};
+  arena.innerHTML = `
+    <div class="question-card">
+      <div class="q-week-badge" style="color:${weekColors[q.week]}">Week ${q.week}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options-grid">
+        ${q.opts.map((opt,i)=>`
+          <button class="opt" onclick="selectOpt(this,${i},${q.ans})" data-idx="${i}">
+            <span class="opt-letter">${letters[i]}</span>
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="quiz-feedback"></div>
+    </div>
+    <div class="quiz-score-box" id="quiz-score-box"></div>
+  `;
+  updateQuizProgress();
+}
+
+function selectOpt(btn, chosen, correct){
+  const opts = btn.closest('.options-grid').querySelectorAll('.opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  const feedback = document.getElementById('quiz-feedback');
+  const q = quizQs[quizIdx];
+
+  if(chosen === correct){
+    btn.classList.add('correct');
+    feedback.className = 'feedback correct show';
+    feedback.innerHTML = `✓ Correct! ${q.exp}`;
+    quizScore++;
+  } else {
+    btn.classList.add('wrong');
+    opts[correct].classList.add('correct');
+    feedback.className = 'feedback wrong show';
+    feedback.innerHTML = `✗ Incorrect. ${q.exp}`;
+  }
+  document.getElementById('quiz-score-inline').textContent = `Score: ${quizScore}/${quizIdx+1}`;
+  document.getElementById('quiz-next-btn').style.display='inline-flex';
+  updateQuizProgress();
+}
+
+function nextQuestion(){
+  quizIdx++;
+  document.getElementById('quiz-next-btn').style.display='none';
+  renderQuizQuestion();
+}
+
+function updateQuizProgress(){
+  const total = quizQs.length;
+  const pct = total ? Math.round((quizIdx/total)*100) : 0;
+  document.getElementById('quiz-prog-fill').style.width = pct+'%';
+  document.getElementById('quiz-prog-label').textContent = `${quizIdx} / ${total}`;
+}
+
+function showQuizResults(){
+  const pct = Math.round((quizScore/quizQs.length)*100);
+  const grade = pct>=90?'Excellent! 🏆':pct>=75?'Great job! 🎯':pct>=60?'Good effort 📚':'Keep studying 💪';
+  document.getElementById('quiz-arena').innerHTML = `
+    <div class="quiz-score-box show">
+      <div class="score-big">${pct}%</div>
+      <div class="score-label">${quizScore} correct out of ${quizQs.length} questions</div>
+      <div style="font-size:1.2rem;margin-top:12px">${grade}</div>
+      <div style="margin-top:20px;font-size:0.85rem;color:var(--text-muted)">
+        ${pct<75 ? 'Review the flashcards for concepts you missed.' : 'You are ready for the exam!'}
+      </div>
+    </div>
+  `;
+  document.getElementById('quiz-next-btn').style.display='none';
+  updateQuizProgress();
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* NAV ACTIVE STATE ON SCROLL                                       */
+/* ═══════════════════════════════════════════════════════════════ */
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id = e.target.id.replace('week','');
+      navLinks.forEach(l=>l.classList.toggle('active', l.dataset.week===id));
+    }
+  });
+},{threshold:0.2, rootMargin:'-64px 0px 0px 0px'});
+document.querySelectorAll('.week-section').forEach(s=>observer.observe(s));
+
+/* INIT */
+initQuiz();
+renderFlashcard();
+</script>
+</body>
+</html>
